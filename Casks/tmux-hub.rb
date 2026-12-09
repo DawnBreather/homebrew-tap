@@ -7,26 +7,26 @@
 # by position — a hash pasted into the wrong one of four blocks fails as `checksum mismatch` and names
 # none of them.
 cask "tmux-hub" do
-  version "0.5.29"
+  version "0.5.151"
 
   on_macos do
     on_intel do
-      sha256 "f00cfd570bc254e13849ed60ba9802d57d2d827522897b1496c6da147a640c63"
+      sha256 "19518555ba7f83e27ee7b47b8c97a214985f787770b0877179e81a087304a984"
       url "https://github.com/DawnBreather/tmux-hub/releases/download/v#{version}/tmux-hub_#{version}_macos_amd64.tar.gz"
     end
     on_arm do
-      sha256 "714a2852b0174130494ba78d333c8fb09c39823395ae6f2b894687f00b2ad1fc"
+      sha256 "9736cc8a1fa646a3fcfb712dfb8af0ed90f32b096d055ff358a3ec15a944262e"
       url "https://github.com/DawnBreather/tmux-hub/releases/download/v#{version}/tmux-hub_#{version}_macos_arm64.tar.gz"
     end
   end
 
   on_linux do
     on_intel do
-      sha256 "ffb937f82a35e37a841d41b017f341d71887842e5a09d1e93a8106f7f8a63bbd"
+      sha256 "35d8a4d44bc84a5aa43a3f2c2b10ec2c250dd7a4351c6cf577d990370f1ba719"
       url "https://github.com/DawnBreather/tmux-hub/releases/download/v#{version}/tmux-hub_#{version}_linux_amd64.tar.gz"
     end
     on_arm do
-      sha256 "a78edeb3308cdbd16b9e9c087dbf9b49ab27240bb4cd597e74ead09af4f1bfa7"
+      sha256 "8b77f936ce4f61740007a3a506c276c08e674080cc986dcdd4200bd31ba199a3"
       url "https://github.com/DawnBreather/tmux-hub/releases/download/v#{version}/tmux-hub_#{version}_linux_arm64.tar.gz"
     end
   end
