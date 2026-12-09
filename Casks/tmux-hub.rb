@@ -1,6 +1,8 @@
-# This file mirrors what GoReleaser writes on release, and it is still written OUTSIDE that run:
-# `HOMEBREW_TAP_TOKEN` is unset on DawnBreather/tmux-hub, so a release takes its --skip=homebrew branch
-# and cannot push here. Set that token and this file becomes generated again.
+# This file is written OUTSIDE GoReleaser's run: `HOMEBREW_TAP_TOKEN` is unset on DawnBreather/tmux-hub,
+# so a release takes its --skip=homebrew branch and cannot push here, and a release bumps only the
+# `version` line and the four `sha256` lines below. Its `postflight_steps` block is NOT what GoReleaser
+# writes: `.goreleaser.yaml`'s `hooks.post.install` still holds the deprecated `postflight` form, so
+# setting that token would generate this file again with the block current Homebrew warns about.
 #
 # v0.3.0 was published from the development tree rather than by the workflow, so its four checksums come
 # from `sha256sum` over the very archives that were uploaded, matched to their URL by platform rather than
@@ -17,6 +19,11 @@ cask "tmux-hub" do
     on_arm do
       sha256 "9736cc8a1fa646a3fcfb712dfb8af0ed90f32b096d055ff358a3ec15a944262e"
       url "https://github.com/DawnBreather/tmux-hub/releases/download/v#{version}/tmux-hub_#{version}_macos_arm64.tar.gz"
+    end
+
+    # The binaries are not notarised: clear the quarantine macOS put on the download.
+    postflight_steps do
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/tmux-hub"]
     end
   end
 
@@ -43,11 +50,4 @@ cask "tmux-hub" do
     ]
 
   binary "tmux-hub"
-
-  postflight do
-    if OS.mac?
-      system_command "/usr/bin/xattr",
-                     args: ["-dr", "com.apple.quarantine", "#{staged_path}/tmux-hub"]
-    end
-  end
 end
